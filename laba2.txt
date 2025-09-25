@@ -1,0 +1,171 @@
+Задача 1
+function hasTwoCubeSums(n) {
+  let limite = Math.cbrt(n)|0;
+  let pairs=[];
+  for(let a=1;a<=limite; a++){
+    for(let b = a+1; b<= limite; b++){
+      if(a**3+b**3===n){
+        pairs.push([a,b]);
+      }
+    }
+  }
+  for(let i=0; i<pairs.length; i++){
+    for(let j=i+1; j<pairs.length; i++){
+      let[a,b]=pairs[i];
+      let [c,d]=pairs[j];
+      let unique =new Set([a,b,c,d]);
+      if(unique.size===4){
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+
+Задача 2
+function ipv4Parser(ip, mask){
+  const ipOctets = ip.split('.').map(Number);
+  const subnetOctes = mask.split('.').map(Number);
+  const network=[];
+  const host = [];
+  for(let i=0;i<4;i++){
+    const netOctet = ipOctets[i] & subnetOctes[i];
+    const hostOctet = ipOctets[i] ^ netOctet;
+    network.push(netOctet);
+    host.push(hostOctet);
+  }
+  return [network.join('.'), host.join('.')];
+}
+
+Задача 3
+function whatCentury(year)
+{
+    const age = parseInt(year);
+    const cent = Math.floor((age-1)/100)+1;
+    const lastTwo = cent % 100;
+    const lastDigit = cent % 10;
+    let suffix = 'th';
+    if(lastTwo<11 || lastTwo>13){
+      if(lastDigit === 1) suffix = 'st';
+      else if(lastDigit === 2) suffix = 'nd';
+      else if(lastDigit === 3) suffix = 'rd';
+    }
+  return cent + suffix
+}
+Задача 4
+function findMissing(list) {  
+  const n = list.length;
+  const d = Math.min(list[1]-list[0],list[2]-list[1]);
+  for(let i=1;i<n;i++){
+    if(list[i]-list[i-1]!==d){
+      return list[i-1]+d;
+    }
+  }
+}
+Задача 5 
+function primeFactors(n){
+    let result='';
+    let count;
+    for(let i=2;i*i<=n; i++){
+      count=0
+      while(n%i===0){
+        n/=i;
+        count++;
+      }
+      if(count>0){
+        result += count >1? `(${i}**${count})`:`(${i})`;
+      }
+    }
+  if(n>1){
+    result +=`(${n})`;
+  }
+  return result;
+}
+Задача 6
+function toWeirdCase(string){
+  let words = string.split(" ");
+  let transform=words.map(word =>{
+     return word.split("").map((ch,i)=>i%2===0? ch.toUpperCase() : ch.toLowerCase()).join("")
+  });
+  return transform.join(" ");
+}
+Задача 7
+function wave(str){
+  let result=[];
+
+  for(let i=0; i< str.length; i++){
+    if(str[i] === " ") continue;
+
+    let word= str.slice(0,i) + str[i].toUpperCase() + str.slice(i+1);
+    result.push(word);
+  }
+
+  return result;
+}
+Задача 8 
+function expandedForm(num) {
+  let str = String(num);
+  let result=[];
+  for(let i=0;i<str.length; i++){
+    if(str[i] !== "0"){
+      let zeros = str.length-i-1;
+      result.push(str[i]+"0".repeat(zeros));
+    }
+  }
+  return result.join(" + ");
+}
+Задача 9
+function solution(str){
+   if(str.length%2 !==0){
+     str+="_";
+   }
+  let result=[];
+  for(let i=0; i<str.length; i +=2){
+    result.push(str[i]+str[i+1]);
+  }
+  return result;
+}
+Задача 10
+function bingo(ticket, win){
+  let miniWins=0;
+  for(let [str,num] of ticket){
+    for(let ch of str){
+      if(ch.charCodeAt(0)===num){
+        miniWins++;
+        break;
+      }
+    }
+  } 
+  return miniWins >= win ? 'Winner!' : 'Loser!';
+}
+Задача 11
+function domainName(url){
+  url=url.replace(/^https?:\/\//,'');
+  url=url.replace(/^www\./,'');
+  return url.split('.')[0]
+}
+Задача 12
+function longest(arr, n) {
+  let sorted = arr.map((str,i)=> ({str, i}));
+  sorted.sort((a,b)=>b.str.length-a.str.length || a.i-b.i);
+  return sorted[n-1].str;
+}
+Задача 13
+function hexStringToRGB(hexString) {
+  hexString=hexString.replace("#","");
+  let r =parseInt(hexString.slice(0,2),16);
+  let g =parseInt(hexString.slice(2,4),16);
+  let b =parseInt(hexString.slice(4,6),16);
+  return {r,g,b};
+}
+Задача 14
+function isCircleSorted( arr ){
+  let count = 0;
+  let n=arr.length;
+  for(let i=0; i<n; i++){
+    let next = (i+1)% n;
+    if(arr[next]<arr[i]) count++;
+  }
+  return count <=1;
+}
